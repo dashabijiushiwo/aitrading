@@ -1,5 +1,5 @@
 # ============================================================
-# AITRADING â€” single-image deploy (FastAPI backend + built React frontend)
+# AITRADING â€?single-image deploy (FastAPI backend + built React frontend)
 # Stage 1 builds the frontend; Stage 2 runs uvicorn, which serves
 # the compiled dist/ at "/" via the production mount in main.py.
 # ============================================================
@@ -30,9 +30,9 @@ COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 # App source (secrets in .env / secrets.json are excluded via .dockerignore)
-COPY backend/ ./backend/
+COPY backend/ ./
 
-# Compiled frontend from stage 1 â€” mapped to the path main.py expects
+# Compiled frontend from stage 1 â€?mapped to the path main.py expects
 # (PROJECT_ROOT/frontend/dist = /app/frontend/dist)
 COPY --from=frontend /app/frontend/dist /app/frontend/dist
 
