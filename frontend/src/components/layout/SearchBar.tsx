@@ -60,8 +60,8 @@ export function SearchBar({ size = "md" }: { size?: "md" | "lg" }) {
 
   return (
     <div className="relative w-full" ref={ref}>
-      <div className={cn("gradient-border rounded-xl", "transition-all")}>
-        <div className={cn("flex items-center gap-3 px-4 rounded-xl glass-strong", heightCls)}>
+      <div className="rounded-xl border border-border transition-all">
+        <div className={cn("flex items-center gap-3 px-4 rounded-xl bg-surface", heightCls)}>
           <Search className="w-4 h-4 text-zinc-400" />
           <input
             value={q}
@@ -82,7 +82,7 @@ export function SearchBar({ size = "md" }: { size?: "md" | "lg" }) {
       </div>
 
       {open && results.length > 0 && (
-        <div className="absolute z-50 left-0 right-0 mt-2 glass rounded-xl overflow-hidden border border-white/10 max-h-96 overflow-y-auto">
+        <div className="absolute z-50 left-0 right-0 mt-2 card rounded-xl overflow-hidden max-h-96 overflow-y-auto">
           {results.map((r, i) => {
             const m = marketLabel(r.market);
             return (

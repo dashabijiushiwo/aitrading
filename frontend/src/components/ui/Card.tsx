@@ -5,8 +5,8 @@ export function Card({ children, className, glow }: { children: ReactNode; class
   return (
     <div
       className={cn(
-        "glass rounded-2xl p-5 relative overflow-hidden",
-        glow && "shadow-[0_0_60px_-30px_rgba(124,58,237,0.6)]",
+        "card rounded-xl p-5 relative overflow-hidden",
+        glow && "border-primary/30",
         className
       )}
     >

@@ -1,2 +1,2 @@
-"""Argus — multi-agent multi-market stock intelligence."""
-__version__ = "0.1.0"
+"""AITRADING — AI-powered multi-market stock intelligence."""
+__version__ = "1.0.0"

@@ -137,13 +137,13 @@ class OllamaClient(LLMClient):
 # ----------------------------------------------------------------------------
 class MockClient(LLMClient):
     provider = "mock"
-    model = "argus-mock-1"
+    model = "aitrading-mock-1"
 
     async def astream(self, messages: list[Message]) -> AsyncIterator[str]:
         last = messages[-1].content if messages else ""
         canned = (
             "[Demo mode — no LLM API key detected]\n\n"
-            "I'm Argus's mock analyst. Set ANTHROPIC_API_KEY, OPENAI_API_KEY, "
+            "I'm AITRADING's mock analyst. Set ANTHROPIC_API_KEY, OPENAI_API_KEY, "
             "DEEPSEEK_API_KEY, or QWEN_API_KEY in `.env` to enable live analysis.\n\n"
             f"Prompt summary: {last[:160]}…"
         )

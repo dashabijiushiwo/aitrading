@@ -1,6 +1,6 @@
 <div align="center">
 
-# Argus
+# AITRADING
 
 ### Watch every market with a hundred eyes.
 
@@ -8,7 +8,7 @@ An open-source AI **investment committee** for US stocks, A-shares, and Hong Kon
 Six specialised analyst agents — including a dedicated **Flow Analyst** that reads
 insider trades, short interest, northbound flow, and the dragon-tiger list —
 debate a ticker in real time and a Chief Investment Officer synthesises
-the verdict, all streamed to a glass-morphism web UI.
+the verdict, all streamed to a clean, minimalist web UI.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776ab.svg)](https://www.python.org)
@@ -16,11 +16,11 @@ the verdict, all streamed to a glass-morphism web UI.
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688.svg)](https://fastapi.tiangolo.com)
 [![Tailwind v4](https://img.shields.io/badge/Tailwind-v4-38bdf8.svg)](https://tailwindcss.com)
 
-[Quickstart](#quickstart) · [Why Argus](#why-argus) · [The Committee](#the-committee) · [Stock deep-dive](#stock-deep-dive-page) · [Architecture](#architecture) · [中文](#中文)
+[Quickstart](#quickstart) · [Why AITRADING](#why-aitrading) · [The Committee](#the-committee) · [Stock deep-dive](#stock-deep-dive-page) · [Architecture](#architecture) · [中文](#中文)
 
 <br/>
 
-<img src="docs/01.png" alt="Argus dashboard — six analysts, one ticker" width="900" />
+<img src="docs/01.png" alt="AITRADING dashboard — six analysts, one ticker" width="900" />
 
 </div>
 
@@ -55,21 +55,21 @@ NVDA · $1,118.20 · +0.34%
           · AI-narrative crowdedness
 ```
 
-<sub>Representative output. Argus generates this live, token-by-token, in the browser.</sub>
+<sub>Representative output. AITRADING generates this live, token-by-token, in the browser.</sub>
 
 ---
 
-## Why Argus
+## Why AITRADING
 
 Most retail stock tools answer *"what's this stock worth?"* with one signal — a P/E ratio, an RSI reading, an analyst rating.
 
-Argus answers it **the way a real desk does: by debate.**
+AITRADING answers it **the way a real desk does: by debate.**
 
 You give it a ticker. Six LLM agents — each playing a distinct role on a buy-side desk — read independent slices of the data, write their independent takes, and **disagree on purpose**. A Chief Investment Officer agent then resolves the conflict and produces a single recommendation with conviction, horizon, entry zone, and stop zone.
 
 The whole deliberation streams to your screen, token by token. It looks the way fintech *should* look.
 
-|                              | Argus                                              | Yahoo / TradingView | A single ChatGPT prompt    |
+|                              | AITRADING                                              | Yahoo / TradingView | A single ChatGPT prompt    |
 | ---------------------------- | -------------------------------------------------- | ------------------- | -------------------------- |
 | **Multi-perspective analysis** | 6 specialised analysts + CIO synthesis             | One blended view    | One blended view           |
 | **Smart-money flow signals** | Insider trades · short interest (US) · Northbound flow · Dragon-Tiger list (A-share) — read by a dedicated Flow Analyst agent | Not exposed | Not surfaced |
@@ -143,7 +143,7 @@ state stays alive when you come back.
 
 ## Quickstart
 
-**Prerequisites:** Python 3.11+, Node 20+. An LLM key is optional — Argus runs in demo mode without one.
+**Prerequisites:** Python 3.11+, Node 20+. An LLM key is optional — AITRADING runs in demo mode without one.
 
 ```bash
 git clone https://github.com/auronsun/argus.git
@@ -195,17 +195,17 @@ Every exported artefact carries the disclaimer below. Nothing leaks API keys, pa
 
 ## Scope & limitations
 
-Argus is **a single-user research tool that runs on your laptop**, not a multi-tenant
+AITRADING is **a single-user research tool that runs on your laptop**, not a multi-tenant
 SaaS. A few things worth knowing up-front, in honest terms:
 
 - **No authentication.** The local HTTP API trusts whoever can reach the port.
   Don't bind it to a public IP. See [SECURITY.md](SECURITY.md).
 - **Free data has limits.** yfinance and akshare are best-effort public endpoints
   — they rate-limit, occasionally rename columns, and can return empty for
-  thinly-covered tickers. Argus mitigates with TTL caching and a Finnhub fallback
+  thinly-covered tickers. AITRADING mitigates with TTL caching and a Finnhub fallback
   for news; for serious use, plug in a paid feed (Tushare Pro, Finnhub real-time,
   Longbridge).
-- **"Real-time" means 5-second polling.** Argus polls the underlying adapters; it
+- **"Real-time" means 5-second polling.** AITRADING polls the underlying adapters; it
   is not wired to vendor-native streaming. Quotes can lag a few seconds.
 - **Free-tier LLM streams sometimes drop.** NVIDIA NIM free tier in particular
   closes long streams mid-flight; the CIO call retries once on transport failures,
@@ -215,19 +215,19 @@ SaaS. A few things worth knowing up-front, in honest terms:
   HK flow signals and 融资余额 are placeholders pending future work — when you analyse
   those tickers the Flow Analyst will say so explicitly rather than fabricate numbers.
 
-If you want to run Argus somewhere other than localhost, treat that as a
+If you want to run AITRADING somewhere other than localhost, treat that as a
 project rather than a config flip — the [SECURITY.md](SECURITY.md) hardening
 checklist is a starting point.
 
 ## Acknowledgements
 
-Argus stands on the shoulders of [yfinance](https://github.com/ranaroussi/yfinance), [akshare](https://github.com/akfamily/akshare), [FastAPI](https://fastapi.tiangolo.com/), [Recharts](https://recharts.org/), and [TradingView Lightweight Charts](https://tradingview.github.io/lightweight-charts/).
+AITRADING stands on the shoulders of [yfinance](https://github.com/ranaroussi/yfinance), [akshare](https://github.com/akfamily/akshare), [FastAPI](https://fastapi.tiangolo.com/), [Recharts](https://recharts.org/), and [TradingView Lightweight Charts](https://tradingview.github.io/lightweight-charts/).
 
 ## License
 
 [MIT](LICENSE).
 
-> **Argus is research and education software. Nothing it produces is investment advice.**
+> **AITRADING is research and education software. Nothing it produces is investment advice.**
 > Past performance does not predict future results. Always do your own due diligence.
 
 ---
@@ -238,15 +238,15 @@ Argus stands on the shoulders of [yfinance](https://github.com/ranaroussi/yfinan
 
 ### 用一百只眼睛盯每一个市场。
 
-**Argus** 是一个开源 **AI 投资委员会**，覆盖 美股 · A 股 · 港股。
+**AITRADING** 是一个开源 **AI 投资委员会**，覆盖 美股 · A 股 · 港股。
 六位分工不同的 LLM 分析师（含**业内独有的资金流分析师**：读懂内幕交易、空头持仓（美股）、北向资金、龙虎榜（A 股））+ 一位首席投资官（CIO）实时辩论一只股票，并给出最终判断——
-全程 token 级流式呈现，UI 是质感不输付费产品的玻璃拟态界面。
+全程 token 级流式呈现，UI 是简约清爽的网页界面。
 
-### 为什么是 Argus
+### 为什么是 AITRADING
 
 零售股票工具回答"这只股票怎么样"通常只给一个信号——一个 P/E、一个 RSI、一个评级。
 
-Argus 用真实交易台的方式回答：**让分析师们辩论**。
+AITRADING 用真实交易台的方式回答：**让分析师们辩论**。
 
 你输入一只代码，六位 LLM 分析师各自读取不同的数据切片，独立得出观点，**故意会有分歧**。CIO Agent 综合所有观点，给出带置信度、持有期、入场区间、止损区间的最终建议。
 

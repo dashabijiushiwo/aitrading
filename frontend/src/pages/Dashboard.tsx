@@ -19,25 +19,24 @@ export function Dashboard() {
   return (
     <div className="relative">
       {/* Hero */}
-      <section className="relative px-8 pt-12 pb-8 overflow-hidden">
-        <div className="absolute inset-0 mesh-bg opacity-60 pointer-events-none" />
+      <section className="px-8 pt-12 pb-8">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative max-w-4xl"
+          className="max-w-4xl"
         >
           <div className="flex items-center gap-2 mb-4">
             <Badge tone="info"><Sparkles className="w-3 h-3 mr-1" /> {t("dashboard.badge")}</Badge>
             <Badge>{t("dashboard.alpha")}</Badge>
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-zinc-100 to-zinc-400 bg-clip-text text-transparent">
+          <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-text">
             {t("dashboard.heroLine1")}<br />
             {t("dashboard.heroLine2")}{" "}
-            <span className="bg-gradient-to-r from-violet-400 via-cyan-300 to-pink-400 bg-clip-text">
+            <span className="text-primary">
               {t("dashboard.heroBrand")}
             </span>
           </h1>
-          <p className="text-zinc-400 mt-4 max-w-2xl text-base leading-relaxed">{t("dashboard.heroDesc")}</p>
+          <p className="text-muted mt-4 max-w-2xl text-base leading-relaxed">{t("dashboard.heroDesc")}</p>
           <div className="mt-7 max-w-2xl">
             <SearchBar size="lg" />
           </div>

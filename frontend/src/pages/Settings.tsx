@@ -188,7 +188,7 @@ function LLMRow({ slot, entry }: { slot: LLMSlot; entry: KeyEntry | undefined })
             value={model}
             onChange={(e) => setModel(e.target.value)}
             placeholder="—"
-            className="flex-1 h-9 px-3 rounded-lg glass text-sm outline-none font-mono"
+            className="flex-1 h-9 px-3 rounded-lg bg-surface border border-border text-sm outline-none font-mono"
           />
         </div>
 
@@ -204,7 +204,7 @@ function LLMRow({ slot, entry }: { slot: LLMSlot; entry: KeyEntry | undefined })
               value={secret}
               onChange={(e) => setSecret(e.target.value)}
               placeholder={keyPlaceholder}
-              className="w-full h-9 pl-3 pr-9 rounded-lg glass text-sm outline-none font-mono"
+              className="w-full h-9 pl-3 pr-9 rounded-lg bg-surface border border-border text-sm outline-none font-mono"
             />
             {!slot.isHost && (
               <button
@@ -343,7 +343,7 @@ function DataRow({ slot, entry }: { slot: DataSlot; entry: KeyEntry | undefined 
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder={t("settings.field.placeholder")}
-            className="w-full h-9 pl-3 pr-9 rounded-lg glass text-sm outline-none font-mono"
+            className="w-full h-9 pl-3 pr-9 rounded-lg bg-surface border border-border text-sm outline-none font-mono"
           />
           <button
             type="button"

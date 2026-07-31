@@ -1,4 +1,4 @@
-"""Argus FastAPI application entrypoint."""
+"""AITRADING FastAPI application entrypoint."""
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
@@ -21,15 +21,15 @@ async def lifespan(app: FastAPI):
     s = get_settings()
     primary = s.primary_llm()
     if primary:
-        logger.info(f"Argus v{__version__} starting — LLM: {primary[0]} ({primary[2]})")
+        logger.info(f"AITRADING v{__version__} starting — LLM: {primary[0]} ({primary[2]})")
     else:
-        logger.info(f"Argus v{__version__} starting — LLM: mock (no key configured)")
+        logger.info(f"AITRADING v{__version__} starting — LLM: mock (no key configured)")
     yield
 
 
 app = FastAPI(
-    title="Argus",
-    description="Multi-agent multi-market stock intelligence",
+    title="AITRADING",
+    description="AI-powered multi-market stock intelligence",
     version=__version__,
     lifespan=lifespan,
 )
@@ -62,7 +62,7 @@ if DIST.exists():
 @app.get("/api")
 def api_root():
     return {
-        "name": "Argus",
+        "name": "AITRADING",
         "version": __version__,
         "docs": "/docs",
         "endpoints": [

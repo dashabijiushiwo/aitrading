@@ -62,11 +62,10 @@ export function AgentCard({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       className={cn(
-        "relative rounded-2xl p-4 glass overflow-hidden",
-        agent.status === "thinking" && `shadow-[0_0_50px_-20px] ${theme.glow}`
+        "relative rounded-xl p-4 card overflow-hidden",
+        agent.status === "thinking" && "border-primary/30"
       )}
     >
-      <div className={cn("absolute inset-0 bg-gradient-to-br pointer-events-none opacity-60", theme.gradient)} />
       <div className="relative">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">

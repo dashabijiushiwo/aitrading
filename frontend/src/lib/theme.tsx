@@ -10,7 +10,7 @@ interface Ctx {
 
 const ThemeCtx = createContext<Ctx | null>(null);
 
-const STORAGE_KEY = "argus.theme";
+const STORAGE_KEY = "aitrading.theme";
 
 function readInitial(): Theme {
   if (typeof window === "undefined") return "dark";

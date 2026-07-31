@@ -120,7 +120,7 @@ function VerdictCard({ state, symbol }: { state: RunState; symbol: string }) {
   function exportMarkdown() {
     const md = buildAnalysisMarkdown(state, symbol, t, lang);
     downloadText(
-      `argus-analysis-${symbol}-${new Date().toISOString().slice(0, 10)}.md`,
+      `aitrading-analysis-${symbol}-${new Date().toISOString().slice(0, 10)}.md`,
       md
     );
   }

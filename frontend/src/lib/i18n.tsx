@@ -27,7 +27,7 @@ const DICT: Record<Lang, Record<string, string>> = {
     "dashboard.alpha": "v0.1 alpha",
     "dashboard.heroLine1": "Six analysts.",
     "dashboard.heroLine2": "One ticker.",
-    "dashboard.heroBrand": "Argus.",
+    "dashboard.heroBrand": "AITRADING.",
     "dashboard.heroDesc":
       "An open-source AI investment committee for US, A-shares & HK markets. Type a ticker — five specialised analyst agents will debate it in real time, and a Chief Investment Officer will synthesise the answer.",
     "dashboard.try": "Try:",
@@ -164,9 +164,9 @@ const DICT: Record<Lang, Record<string, string>> = {
     "settings.from.envModel": "model · from .env",
     "settings.from.uiModel": "model · custom",
     "settings.notSet": "not set",
-    "settings.noKey": "Without a premium key, Argus uses yfinance + akshare (~15-min delayed for many feeds).",
+    "settings.noKey": "Without a premium key, AITRADING uses yfinance + akshare (~15-min delayed for many feeds).",
     "settings.about.body":
-      "Argus v{v} — open-source, MIT licensed. Multi-agent stock intelligence covering {markets}.",
+      "AITRADING v{v} — open-source, MIT licensed. Multi-agent stock intelligence covering {markets}.",
     "settings.about.disclaimer":
       "This software is for research and education only. Nothing here is investment advice. Always do your own due diligence; past performance does not guarantee future results.",
     "settings.toolbar.theme": "Theme",
@@ -186,7 +186,7 @@ const DICT: Record<Lang, Record<string, string>> = {
     "settings.test.kind.unknown":         "Failed",
 
     // Error states
-    "error.network":   "Network error — couldn't reach the Argus backend.",
+    "error.network":   "Network error — couldn't reach the AITRADING backend.",
     "error.upstream":  "Data source temporarily unavailable.",
     "error.validation":"Invalid request.",
     "error.unknown":   "Something went wrong.",
@@ -197,14 +197,14 @@ const DICT: Record<Lang, Record<string, string>> = {
     "share.copied":      "Copied",
     "share.exportMarkdown": "Export full analysis",
     "share.shareLink":   "Copy link",
-    "share.disclaimer":  "Argus is for research and education only. Not investment advice.",
+    "share.disclaimer":  "AITRADING is for research and education only. Not investment advice.",
     "share.export.thesis":             "Thesis",
     "share.export.analystCommentary":  "Analyst commentary",
     "share.export.agentFailed":        "This analyst's run failed mid-stream and was excluded from the synthesis.",
     "share.lowConviction":             "Low conviction — analysts disagree or signals are mixed. Treat this as one input, not a recommendation.",
     "watch.template":    "Download template",
     "watch.import":      "Import",
-    "watch.importHint":  "Accepts the Argus JSON template, or a plain text file with one ticker per line.",
+    "watch.importHint":  "Accepts the AITRADING JSON template, or a plain text file with one ticker per line.",
     "watch.imported":    "Imported {n} ticker(s).",
     "watch.importErr":   "Import failed — couldn't find any tickers in the file.",
   },
@@ -233,7 +233,7 @@ const DICT: Record<Lang, Record<string, string>> = {
     "dashboard.alpha": "v0.1 alpha",
     "dashboard.heroLine1": "六位分析师，",
     "dashboard.heroLine2": "一只股票，",
-    "dashboard.heroBrand": "Argus 给你答案。",
+    "dashboard.heroBrand": "AITRADING 给你答案。",
     "dashboard.heroDesc":
       "覆盖美股、A 股、港股的开源 AI 投资委员会。输入任意代码——五位分工不同的分析师 Agent 实时辩论，首席投资官（CIO）综合给出最终判断。",
     "dashboard.try": "试试：",
@@ -370,9 +370,9 @@ const DICT: Record<Lang, Record<string, string>> = {
     "settings.from.envModel": "型号 · 来自 .env",
     "settings.from.uiModel": "型号 · 自定义",
     "settings.notSet": "未设置",
-    "settings.noKey": "未配置高级行情源时，Argus 使用 yfinance + akshare（部分行情约 15 分钟延迟）。",
+    "settings.noKey": "未配置高级行情源时，AITRADING 使用 yfinance + akshare（部分行情约 15 分钟延迟）。",
     "settings.about.body":
-      "Argus v{v} — 开源软件，MIT 协议。覆盖 {markets} 的多智能体股票分析平台。",
+      "AITRADING v{v} — 开源软件，MIT 协议。覆盖 {markets} 的多智能体股票分析平台。",
     "settings.about.disclaimer":
       "本软件仅供研究与教育用途，不构成投资建议。请独立做尽职调查；过往业绩不预示未来表现。",
     "settings.toolbar.theme": "主题",
@@ -392,7 +392,7 @@ const DICT: Record<Lang, Record<string, string>> = {
     "settings.test.kind.unknown":         "失败",
 
     // Error states
-    "error.network":   "网络错误——无法连接到 Argus 后端。",
+    "error.network":   "网络错误——无法连接到 AITRADING 后端。",
     "error.upstream":  "数据源暂不可用，请稍后重试。",
     "error.validation":"请求参数不合法。",
     "error.unknown":   "出错了。",
@@ -403,14 +403,14 @@ const DICT: Record<Lang, Record<string, string>> = {
     "share.copied":      "已复制",
     "share.exportMarkdown": "导出完整分析",
     "share.shareLink":   "复制链接",
-    "share.disclaimer":  "本内容由 Argus 生成，仅供研究与教育用途，不构成投资建议。",
+    "share.disclaimer":  "本内容由 AITRADING 生成，仅供研究与教育用途，不构成投资建议。",
     "share.export.thesis":             "投资逻辑",
     "share.export.analystCommentary":  "分析师评论",
     "share.export.agentFailed":        "该分析师本次推理中断，未参与综合判断。",
     "share.lowConviction":             "置信度偏低——分析师观点存在分歧或信号混合，请将本结论视为参考之一，而非投资建议。",
     "watch.template":    "下载模板",
     "watch.import":      "导入",
-    "watch.importHint":  "支持 Argus JSON 模板，或纯文本（每行一个代码）。",
+    "watch.importHint":  "支持 AITRADING JSON 模板，或纯文本（每行一个代码）。",
     "watch.imported":    "已导入 {n} 只标的。",
     "watch.importErr":   "导入失败——文件中找不到合法代码。",
   },
@@ -424,7 +424,7 @@ interface Ctx {
 }
 
 const I18nCtx = createContext<Ctx | null>(null);
-const STORAGE_KEY = "argus.lang";
+const STORAGE_KEY = "aitrading.lang";
 
 function readInitial(): Lang {
   if (typeof window === "undefined") return "en";

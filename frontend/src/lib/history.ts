@@ -13,7 +13,7 @@
 
 import type { Verdict } from "./committee-store";
 
-const STORAGE_KEY = "argus.history.v1";
+const STORAGE_KEY = "aitrading.history.v1";
 const MAX_ENTRIES = 50;
 
 export interface HistoryEntry {

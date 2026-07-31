@@ -1,6 +1,6 @@
-# Contributing to Argus
+# Contributing to AITRADING
 
-Thanks for considering a contribution! Argus is early-stage, so almost any improvement helps.
+Thanks for considering a contribution! AITRADING is early-stage, so almost any improvement helps.
 
 ## Ways to help
 

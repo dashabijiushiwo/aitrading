@@ -1,0 +1,25 @@
+# ============================================================
+# Render deploy config for AITRADING
+# One web service = FastAPI backend + built React frontend (single image).
+# 1. Push this repo to GitHub.
+# 2. In Render: New > Blueprint > connect the repo (this file is auto-detected).
+# 3. When prompted, set DEEPSEEK_API_KEY (your real key). DEEPSEEK_MODEL is pre-filled.
+# 4. Deploy. Render serves the site at the generated https URL.
+# ============================================================
+services:
+  - type: web
+    name: aitrading
+    runtime: docker
+    plan: free
+    region: singapore          # closest free region to China; switch if needed
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/system/health
+    envVars:
+      - key: DEEPSEEK_API_KEY
+        sync: false            # you paste your key in the Render dashboard
+      - key: DEEPSEEK_MODEL
+        value: deepseek-chat
+      - key: ARGUS_HOST
+        value: 0.0.0.0
+      # PORT is injected automatically by Render; the CMD honors ${PORT:-8765}.

@@ -4,7 +4,7 @@ SECURITY notes:
 - The actual key values are NEVER returned. Only a 'configured' flag per slot.
 - Keys are stored in `<cache>/secrets.json` with mode 0600. The cache dir is
   gitignored. Anyone with read access to the host can read the file — the same
-  threat model as `.env`. Argus is a local desktop tool, not a server-side
+  threat model as `.env`. AITRADING is a local desktop tool, not a server-side
   multi-tenant service.
 """
 from __future__ import annotations

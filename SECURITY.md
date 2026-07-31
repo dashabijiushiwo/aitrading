@@ -2,7 +2,7 @@
 
 ## Threat model
 
-**Argus is a single-user, local-first tool.** It is intended to run on
+**AITRADING is a single-user, local-first tool.** It is intended to run on
 `localhost` on your own machine. It is **not** designed to be deployed to
 a public network without additional hardening.
 
@@ -17,11 +17,11 @@ Specifically:
   to the client (the GET endpoint reports only "configured / not configured"
   per slot, never the value).
 
-If you bind Argus to a public IP or expose it via a tunnel, **anyone who
+If you bind AITRADING to a public IP or expose it via a tunnel, **anyone who
 can reach the port can read or overwrite your stored API keys**. Don't
 do that.
 
-## What Argus does NOT collect
+## What AITRADING does NOT collect
 
 - No telemetry. No analytics. No phone-home requests of any kind.
 - No request logging beyond `uvicorn`'s stdout (which stays on your
@@ -30,7 +30,7 @@ do that.
 
 ## Outbound network calls
 
-Argus reaches out to:
+AITRADING reaches out to:
 
 - The LLM provider you configured (Anthropic / OpenAI / DeepSeek / Qwen /
   NVIDIA NIM / your local Ollama).
@@ -51,7 +51,7 @@ Don't file a public issue with exploit details.
 
 ## Hardening checklist (if you must run it on something more than localhost)
 
-If you really need to run Argus on a host that's reachable from elsewhere,
+If you really need to run AITRADING on a host that's reachable from elsewhere,
 this is the minimum bar — and even with all of these, treat the
 deployment as untrusted-internal, not public-facing:
 
@@ -61,10 +61,10 @@ deployment as untrusted-internal, not public-facing:
   read-only versions sourced from environment variables.
 - Run inside an isolated container (no host filesystem mounts beyond a
   dedicated `data/` volume).
-- Treat each user's instance as a **separate deployment** — Argus has no
+- Treat each user's instance as a **separate deployment** — AITRADING has no
   multi-tenancy, no per-user isolation, no audit log.
 - Keep `data/cache/secrets.json` and `data/argus.sqlite` off any backup
   that leaves the host.
 
-> If your use case requires multi-user / public access, Argus is not
+> If your use case requires multi-user / public access, AITRADING is not
 > the right shape. Consider it a starting point and fork.

@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, History, Filter, Star, Settings, Github } from "lucide-react";
+import { LayoutDashboard, History, Filter, Star, Settings } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
 
@@ -14,14 +14,13 @@ export function Sidebar() {
   ];
 
   return (
-    <aside className="w-60 shrink-0 border-r border-white/5 bg-black/20 flex flex-col">
+    <aside className="w-60 shrink-0 border-r border-border bg-surface flex flex-col">
       <div className="px-5 py-5 flex items-center gap-3">
-        <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 grid place-items-center shadow-[0_0_30px_-6px_rgba(124,58,237,0.7)]">
+        <div className="w-9 h-9 rounded-lg bg-primary grid place-items-center">
           <span className="text-base font-black text-white">A</span>
-          <span className="absolute -inset-px rounded-xl ring-1 ring-white/20" />
         </div>
         <div>
-          <div className="font-semibold tracking-tight">Argus</div>
+          <div className="font-semibold tracking-tight">AITRADING</div>
           <div className="text-[10px] uppercase tracking-[0.2em] text-zinc-500">{t("app.tagline")}</div>
         </div>
       </div>
@@ -46,19 +45,6 @@ export function Sidebar() {
           </NavLink>
         ))}
       </nav>
-
-      <div className="px-4 py-4 border-t border-white/5">
-        <a
-          href="https://github.com"
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-2 text-xs text-zinc-500 hover:text-zinc-200 transition-colors"
-        >
-          <Github className="w-3.5 h-3.5" />
-          {t("sidebar.starGithub")}
-        </a>
-        <div className="text-[10px] text-zinc-600 mt-1">{t("sidebar.versionLine")}</div>
-      </div>
     </aside>
   );
 }
