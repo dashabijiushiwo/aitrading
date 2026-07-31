@@ -6,7 +6,6 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 
 from . import __version__
 from .config import get_settings
@@ -55,10 +54,8 @@ app.include_router(ws.router)
 
 # Serve built frontend if present (for production single-binary deploy)
 DIST = Path(__file__).resolve().parent.parent.parent / "frontend" / "dist"
-if DIST.exists():
-    app.mount("/", StaticFiles(directory=str(DIST), html=True), name="static")
 
-
+# /api endpoint defined before static catch-all so it is not shadowed
 @app.get("/api")
 def api_root():
     return {
@@ -80,3 +77,15 @@ def api_root():
             "/ws/quotes",
         ],
     }
+
+if DIST.exists():
+    from fastapi.responses import FileResponse
+    import mimetypes
+
+    @app.get("/{full_path:path}")
+    async def serve_frontend(full_path: str):
+        file_path = DIST / full_path
+        if file_path.is_file():
+            media_type, _ = mimetypes.guess_type(str(file_path))
+            return FileResponse(file_path, media_type=media_type)
+        return FileResponse(DIST / "index.html", media_type="text/html")
